@@ -36,7 +36,7 @@ const navLinks = [
         class="font-serif text-xl text-amber-400 hover:text-amber-300 transition-colors tracking-wide"
         @click="mobileOpen = false"
       >
-        Author Name
+        Zachary Paquette
       </RouterLink>
 
       <!-- Desktop links -->

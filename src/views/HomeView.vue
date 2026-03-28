@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { books } from '@/content/books.js'
 import { getAllPosts } from '@/composables/useBlogPosts.js'
@@ -8,11 +8,42 @@ import { useSeo } from '@/composables/useSeo.js'
 useSeo()
 
 const posts = ref([])
-const featuredBook = computed(() => books.find((b) => b.featured) ?? books[0])
+const sliderBooks = computed(() => books.slice(0, 3))
+const currentIndex = ref(0)
+let autoSlideTimer = null
+
+function startAutoSlide() {
+  if (sliderBooks.value.length <= 1) return
+  autoSlideTimer = setInterval(() => {
+    currentIndex.value = (currentIndex.value + 1) % sliderBooks.value.length
+  }, 6000)
+}
+
+function stopAutoSlide() {
+  clearInterval(autoSlideTimer)
+  autoSlideTimer = null
+}
+
+function prev() {
+  currentIndex.value = (currentIndex.value - 1 + sliderBooks.value.length) % sliderBooks.value.length
+}
+
+function next() {
+  currentIndex.value = (currentIndex.value + 1) % sliderBooks.value.length
+}
+
+function goTo(index) {
+  currentIndex.value = index
+}
 
 onMounted(async () => {
   const all = await getAllPosts()
   posts.value = all.slice(0, 3)
+  startAutoSlide()
+})
+
+onUnmounted(() => {
+  stopAutoSlide()
 })
 
 function formatDate(dateStr) {
@@ -50,7 +81,7 @@ function formatDate(dateStr) {
 
       <!-- Author name -->
       <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-zinc-100 font-semibold leading-tight mb-6">
-        Author Name
+        Zachary Paquette
       </h1>
 
       <!-- Tagline -->
@@ -79,68 +110,118 @@ function formatDate(dateStr) {
     </div>
   </section>
 
-  <!-- ─── FEATURED BOOK ─────────────────────────────────────────────── -->
-  <section class="max-w-6xl mx-auto px-6 py-24">
-    <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-      <!-- Book cover -->
-      <div class="flex justify-center md:justify-end">
-        <div class="relative">
-          <!-- Glow behind cover -->
-          <div
-            class="absolute inset-0 blur-3xl opacity-20 rounded-lg"
-            style="background: radial-gradient(ellipse, #f59e0b 0%, transparent 70%)"
-          ></div>
-          <div
-            class="relative w-64 md:w-72 aspect-[2/3] bg-zinc-800 border border-zinc-700 rounded-lg overflow-hidden shadow-2xl shadow-black/60"
-          >
-            <img
-              v-if="featuredBook.cover"
-              :src="featuredBook.cover"
-              :alt="featuredBook.title"
-              class="w-full h-full object-cover"
-              @error="(e) => (e.target.style.display = 'none')"
-            />
-            <!-- Placeholder if no cover -->
+  <!-- ─── BOOK SLIDER ──────────────────────────────────────────────── -->
+  <section
+    class="max-w-6xl mx-auto px-6 py-24"
+    @mouseenter="stopAutoSlide"
+    @mouseleave="startAutoSlide"
+  >
+    <!-- Slides stacked in the same grid cell for fade transition -->
+    <div class="grid">
+      <div
+        v-for="(book, i) in sliderBooks"
+        :key="book.slug"
+        style="grid-area: 1 / 1"
+        class="grid md:grid-cols-2 gap-12 md:gap-16 items-center transition-opacity duration-700"
+        :class="i === currentIndex ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'"
+      >
+        <!-- Book cover -->
+        <div class="flex justify-center md:justify-end">
+          <div class="relative">
             <div
-              v-else
-              class="w-full h-full flex flex-col items-center justify-center p-6 text-center"
-              style="background: linear-gradient(160deg, #1c1208 0%, #09090b 100%)"
+              class="absolute inset-0 blur-3xl opacity-20 rounded-lg"
+              style="background: radial-gradient(ellipse, #f59e0b 0%, transparent 70%)"
+            ></div>
+            <div
+              class="relative w-64 md:w-72 aspect-[2/3] bg-zinc-800 border border-zinc-700 rounded-lg overflow-hidden shadow-2xl shadow-black/60"
             >
-              <div class="w-8 h-0.5 bg-amber-500/40 mb-4"></div>
-              <p class="font-serif text-zinc-300 text-lg leading-snug">{{ featuredBook.title }}</p>
-              <div class="w-8 h-0.5 bg-amber-500/40 mt-4"></div>
+              <img
+                v-if="book.cover"
+                :src="book.cover"
+                :alt="book.title"
+                class="w-full h-full object-cover"
+                @error="(e) => (e.target.style.display = 'none')"
+              />
+              <div
+                v-else
+                class="w-full h-full flex flex-col items-center justify-center p-6 text-center"
+                style="background: linear-gradient(160deg, #1c1208 0%, #09090b 100%)"
+              >
+                <div class="w-8 h-0.5 bg-amber-500/40 mb-4"></div>
+                <p class="font-serif text-zinc-300 text-lg leading-snug">{{ book.title }}</p>
+                <div class="w-8 h-0.5 bg-amber-500/40 mt-4"></div>
+              </div>
             </div>
           </div>
         </div>
+
+        <!-- Book info -->
+        <div>
+          <p class="text-amber-500/70 text-xs tracking-[0.25em] uppercase font-medium mb-3">
+            {{ book.status === 'coming-soon' ? 'Coming Soon' : 'Available Now' }}
+          </p>
+          <h2 class="font-serif text-3xl md:text-4xl text-zinc-100 font-semibold mb-2 leading-tight">
+            {{ book.title }}
+          </h2>
+          <p v-if="book.subtitle" class="text-zinc-500 text-lg mb-4 font-light">
+            {{ book.subtitle }}
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span
+              v-for="g in book.genre"
+              :key="g"
+              class="text-xs px-3 py-1 border border-zinc-700 text-zinc-400 rounded-full"
+            >
+              {{ g }}
+            </span>
+          </div>
+          <p class="text-zinc-400 leading-relaxed mb-8 whitespace-pre-line">
+            {{ book.synopsis.split('\n\n')[0] }}
+          </p>
+          <RouterLink :to="`/books/${book.slug}`" class="btn-primary">
+            Learn More
+          </RouterLink>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls: prev · dots · next -->
+    <div v-if="sliderBooks.length > 1" class="flex items-center justify-center gap-6 mt-12">
+      <!-- Prev arrow -->
+      <button
+        @click="prev"
+        aria-label="Previous book"
+        class="w-10 h-10 flex items-center justify-center border border-zinc-700 rounded-full text-zinc-400 hover:border-amber-500/60 hover:text-amber-500 transition-colors duration-200"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Dot indicators -->
+      <div class="flex items-center gap-2">
+        <button
+          v-for="(_, i) in sliderBooks"
+          :key="i"
+          @click="goTo(i)"
+          :aria-label="`Go to slide ${i + 1}`"
+          class="transition-all duration-300 rounded-full"
+          :class="i === currentIndex
+            ? 'w-6 h-1.5 bg-amber-500'
+            : 'w-1.5 h-1.5 bg-zinc-600 hover:bg-zinc-400'"
+        ></button>
       </div>
 
-      <!-- Book info -->
-      <div>
-        <p class="text-amber-500/70 text-xs tracking-[0.25em] uppercase font-medium mb-3">
-          {{ featuredBook.status === 'coming-soon' ? 'Coming Soon' : 'Available Now' }}
-        </p>
-        <h2 class="font-serif text-3xl md:text-4xl text-zinc-100 font-semibold mb-2 leading-tight">
-          {{ featuredBook.title }}
-        </h2>
-        <p v-if="featuredBook.subtitle" class="text-zinc-500 text-lg mb-4 font-light">
-          {{ featuredBook.subtitle }}
-        </p>
-        <div class="flex flex-wrap gap-2 mb-6">
-          <span
-            v-for="g in featuredBook.genre"
-            :key="g"
-            class="text-xs px-3 py-1 border border-zinc-700 text-zinc-400 rounded-full"
-          >
-            {{ g }}
-          </span>
-        </div>
-        <p class="text-zinc-400 leading-relaxed mb-8 whitespace-pre-line">
-          {{ featuredBook.synopsis.split('\n\n')[0] }}
-        </p>
-        <RouterLink :to="`/books/${featuredBook.slug}`" class="btn-primary">
-          Learn More
-        </RouterLink>
-      </div>
+      <!-- Next arrow -->
+      <button
+        @click="next"
+        aria-label="Next book"
+        class="w-10 h-10 flex items-center justify-center border border-zinc-700 rounded-full text-zinc-400 hover:border-amber-500/60 hover:text-amber-500 transition-colors duration-200"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
     </div>
   </section>
 
@@ -217,7 +298,7 @@ function formatDate(dateStr) {
 
       <div class="text-center md:text-left max-w-xl">
         <p class="text-amber-500/70 text-xs tracking-[0.25em] uppercase font-medium mb-3">About the Author</p>
-        <h2 class="font-serif text-2xl md:text-3xl text-zinc-100 font-semibold mb-4">Author Name</h2>
+        <h2 class="font-serif text-2xl md:text-3xl text-zinc-100 font-semibold mb-4">Zachary Paquette</h2>
         <p class="text-zinc-400 leading-relaxed mb-6">
           Add a short, compelling author bio here. Talk about your background, what draws you to dark and grimdark fantasy, and what readers can expect from your work. Two or three sentences is plenty for this teaser.
         </p>
