@@ -3,8 +3,8 @@
  * No external dependencies; works with any Vue 3 setup.
  */
 
-const SITE_NAME = 'Author Name'
-const DEFAULT_DESCRIPTION = 'Official website of Author Name, author of fantasy and grimdark fiction.'
+const SITE_NAME = 'Zachary Paquette'
+const DEFAULT_DESCRIPTION = 'Official website of Zachary Paquette, author of fantasy and grimdark fiction.'
 const DEFAULT_IMAGE = '/og-image.jpg'
 
 function setMeta(name, content, property = false) {

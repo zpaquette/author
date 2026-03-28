@@ -26,7 +26,7 @@ const socialLinks = [
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <!-- Brand -->
         <div class="text-center md:text-left">
-          <p class="font-serif text-lg text-amber-400">Author Name</p>
+          <p class="font-serif text-lg text-amber-400">Zachary Paquette</p>
           <p class="text-zinc-500 text-sm mt-1">Fantasy &amp; Grimdark Fiction</p>
         </div>
 
@@ -58,7 +58,7 @@ const socialLinks = [
       </div>
 
       <div class="mt-8 pt-6 border-t border-zinc-800/60 text-center text-zinc-600 text-xs">
-        &copy; {{ year }} Author Name. All rights reserved.
+        &copy; {{ year }} Zachary Paquette. All rights reserved.
       </div>
     </div>
   </footer>

@@ -1,10 +1,13 @@
+import queenOfSpiritsImg from '@/assets/imgs/The-Queen-of-Spirits-original.jpg'
+import hexeImg from '@/assets/imgs/HEXE-original.jpg'
+
 export const books = [
   {
-    slug: 'your-first-book',
-    title: 'Your First Book Title',
-    subtitle: 'A Novel',
-    cover: '/images/book1-cover.jpg',
-    genre: ['Fantasy', 'Grimdark'],
+    slug: 'the-queen-of-spirits',
+    title: 'The Queen of Spirits',
+    subtitle: 'A Vielborne Book',
+    cover: queenOfSpiritsImg,
+    genre: ['Fantasy'],
     published: '2024',
     status: 'available',
     synopsis: `Replace this with your actual book synopsis. Here you would describe the world, the stakes, and the characters that draw readers in. Keep it compelling and atmospheric — give them a taste of the darkness and complexity that defines grimdark fiction.
@@ -18,12 +21,12 @@ This is where you hook the reader. Show them why this story matters. What does t
     featured: true,
   },
   {
-    slug: 'your-second-book',
-    title: 'Your Second Book Title',
-    subtitle: '',
-    cover: '/images/book2-cover.jpg',
+    slug: 'hexe',
+    title: 'HEXE',
+    subtitle: 'The Daughter of Rage: Book 1',
+    cover: hexeImg,
     genre: ['Dark Fantasy', 'Grimdark'],
-    published: '2025',
+    published: '2026',
     status: 'coming-soon',
     synopsis: `This is your upcoming release. Build anticipation here. Describe the world and the conflict without giving too much away. Readers who loved your first book will want to know what comes next.`,
     excerpt: '',

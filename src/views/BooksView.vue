@@ -3,7 +3,7 @@ import { books } from '@/content/books.js'
 import BookCard from '@/components/books/BookCard.vue'
 import { useSeo } from '@/composables/useSeo.js'
 
-useSeo({ title: 'Books', description: 'All published works by Author Name — fantasy and grimdark fiction.' })
+useSeo({ title: 'Books', description: 'All published works by Zachary Paquette — fantasy and grimdark fiction.' })
 </script>
 
 <template>

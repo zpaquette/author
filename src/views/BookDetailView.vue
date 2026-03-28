@@ -3,6 +3,7 @@ import { computed, watchEffect } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { getBookBySlug } from '@/content/books.js'
 import BuyLinks from '@/components/books/BuyLinks.vue'
+import NotifySignup from '@/components/books/NotifySignup.vue'
 import { useSeo } from '@/composables/useSeo.js'
 
 const route = useRoute()
@@ -138,7 +139,12 @@ watchEffect(() => {
       </div>
 
       <!-- Bottom CTA -->
-      <div class="max-w-3xl mx-auto px-6 mt-16 pt-12 border-t border-zinc-800">
+      <NotifySignup
+        v-if="book.status === 'coming-soon'"
+        :bookSlug="book.slug"
+        :bookTitle="book.title"
+      />
+      <div v-else class="max-w-3xl mx-auto px-6 mt-16 pt-12 border-t border-zinc-800">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <p class="text-zinc-400 text-sm">Ready to read?</p>

@@ -3,7 +3,7 @@ import { RouterLink } from 'vue-router'
 import { books } from '@/content/books.js'
 import { useSeo } from '@/composables/useSeo.js'
 
-useSeo({ title: 'About', description: 'Learn about Author Name — fantasy and grimdark author.' })
+useSeo({ title: 'About', description: 'Learn about Zachary — fantasy and grimdark author.' })
 </script>
 
 <template>
@@ -26,7 +26,7 @@ useSeo({ title: 'About', description: 'Learn about Author Name — fantasy and g
             <!-- Replace this src with your actual photo path (place image in /public/images/) -->
             <img
               :src="'/images/author-photo.jpg'"
-              alt="Author Name"
+              alt="Zachary Paquette"
               class="w-full h-full object-cover"
               @error="(e) => (e.target.style.display = 'none')"
             />
@@ -48,7 +48,7 @@ useSeo({ title: 'About', description: 'Learn about Author Name — fantasy and g
 
         <!-- Bio text -->
         <div>
-          <h2 class="font-serif text-3xl md:text-4xl text-zinc-100 font-semibold mb-2">Author Name</h2>
+          <h2 class="font-serif text-3xl md:text-4xl text-zinc-100 font-semibold mb-2">Zachary Paquette</h2>
           <p class="text-amber-500/70 text-sm tracking-wide mb-6">Fantasy &amp; Grimdark Author</p>
           <div class="accent-line mb-8"></div>
 
