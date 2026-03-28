@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: #f59e0b40;
+    color: #fafafa;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-block bg-amber-600 text-zinc-950 font-semibold px-6 py-3 rounded
+           hover:bg-amber-500 active:bg-amber-700 transition-colors duration-200 cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply inline-block border border-amber-600 text-amber-500 font-semibold px-6 py-3 rounded
+           hover:bg-amber-600/10 active:bg-amber-600/20 transition-colors duration-200 cursor-pointer;
+  }
+
+  .section-heading {
+    @apply font-serif text-3xl md:text-4xl text-zinc-100 font-semibold;
+  }
+
+  .accent-line {
+    @apply w-12 h-0.5 bg-amber-500;
+  }
+
+  .card {
+    @apply bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden;
+  }
+
+  .prose-dark {
+    @apply text-zinc-300 leading-relaxed;
+  }
+
+  .prose-dark h1,
+  .prose-dark h2,
+  .prose-dark h3 {
+    @apply font-serif text-zinc-100;
+  }
+
+  .prose-dark a {
+    @apply text-amber-500 hover:text-amber-400 transition-colors;
+  }
+
+  .prose-dark blockquote {
+    @apply border-l-2 border-amber-500 pl-4 italic text-zinc-400;
+  }
+
+  .prose-dark p {
+    @apply mb-4;
+  }
+
+  .prose-dark ul {
+    @apply list-disc pl-6 mb-4;
+  }
+
+  .prose-dark ol {
+    @apply list-decimal pl-6 mb-4;
+  }
+
+  .prose-dark h2 {
+    @apply text-2xl font-semibold mt-8 mb-4;
+  }
+
+  .prose-dark h3 {
+    @apply text-xl font-semibold mt-6 mb-3;
+  }
+
+  .nav-link {
+    @apply text-zinc-400 hover:text-amber-400 transition-colors duration-200 text-sm font-medium tracking-wide uppercase;
+  }
+
+  .nav-link-active {
+    @apply text-amber-400;
+  }
+}
