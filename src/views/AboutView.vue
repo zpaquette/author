@@ -116,10 +116,10 @@ useSeo({ title: 'About', description: 'Learn about Zachary — fantasy and grimd
         For book club inquiries, review copies, or general correspondence — reach me at:
       </p>
       <a
-        href="mailto:your@email.com"
+        href="mailto:zacwritesbooks@gmail.com"
         class="text-amber-500 hover:text-amber-400 transition-colors font-medium"
       >
-        your@email.com
+        zacwritesbooks@gmail.com
       </a>
     </div>
   </div>
